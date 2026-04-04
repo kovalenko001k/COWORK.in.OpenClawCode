@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-deep-space: #0D0A1A;
+    --color-royal-violet: #6B21A8;
+    --color-celestial-gold: #D4AF37;
+    --color-cosmic-teal: #0D9488;
+    --color-star-white: #E2E8F0;
+    --color-nebula-purple: #9333EA;
+    --color-aurora-pink: #EC4899;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-deep-space text-star-white;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10 rounded-card;
+  }
+
+  .glass-button {
+    @apply backdrop-blur-md bg-white/10 hover:bg-white/20 border border-white/20 rounded-button transition-all duration-300;
+  }
+
+  .gold-gradient {
+    @apply bg-gradient-to-r from-celestial-gold via-yellow-400 to-celestial-gold;
+  }
+
+  .violet-gradient {
+    @apply bg-gradient-to-r from-royal-violet via-purple-500 to-royal-violet;
+  }
+
+  .teal-gradient {
+    @apply bg-gradient-to-r from-cosmic-teal via-teal-400 to-cosmic-teal;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-shadow-glow {
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+  }
+
+  .text-shadow-violet {
+    text-shadow: 0 0 20px rgba(107, 33, 168, 0.5);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-deep-space;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-royal-violet/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-royal-violet/70;
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s linear infinite;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(212, 175, 55, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 1000px 100%;
+}
